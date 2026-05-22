@@ -1,0 +1,15 @@
+(* DeltaV SFC Action Step *)
+TIMER_IN := CMD_OPEN AND NOT LIMIT_OPEN;
+
+IF TIMER_IN THEN
+    RUN_TIME := RUN_TIME + DELTA_T; // System cycle duration
+ELSE
+    RUN_TIME := 0.0;
+END_IF;
+
+IF RUN_TIME > TIME_OUT_SP THEN
+    FAIL_TO_OPEN := TRUE;
+    VALVE_INTERLOCK := TRUE;
+ELSE
+    FAIL_TO_OPEN := FALSE;
+END_IF;
